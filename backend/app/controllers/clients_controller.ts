@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import ClientService from '#services/client_service'
 import AccountService from '#services/account_service'
+import { createClientValidator } from '#validators/client'
 
 export default class ClientsController {
   private readonly clientService = new ClientService()
@@ -35,6 +36,34 @@ export default class ClientsController {
             }
           : null,
       }))
+    )
+  }
+
+  async store({ request, response, serialize }: HttpContext) {
+    const payload = await request.validateUsing(createClientValidator)
+    const result = await this.clientService.createClient(payload)
+
+    return response.created(
+      serialize({
+        id: result.user.id,
+        nome: result.user.nome,
+        email: result.user.email,
+        cpf: result.user.cpf,
+        role: result.user.role,
+        address: {
+          id: result.address.id,
+          cidade: result.address.cidade,
+          estado: result.address.estado,
+          rua: result.address.rua,
+          numero: result.address.numero,
+        },
+        checkingAccount: {
+          id: result.account.id,
+          numeroConta: result.account.numeroConta,
+          numeroAgencia: result.account.numeroAgencia,
+          saldo: result.account.saldo,
+        },
+      })
     )
   }
 

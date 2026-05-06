@@ -13,6 +13,8 @@ import { controllers } from '#generated/controllers'
 
 const ClientsController = () => import('#controllers/clients_controller')
 const AccountsController = () => import('#controllers/accounts_controller')
+const TransactionsController = () => import('#controllers/transactions_controller')
+const InvestmentsController = () => import('#controllers/investments_controller')
 
 router.get('/', () => {
   return { hello: 'world' }
@@ -40,6 +42,7 @@ router
     router
       .group(() => {
         router.get('/', [ClientsController, 'index'])
+        router.post('/', [ClientsController, 'store'])
         router.get(':id/statement', [ClientsController, 'statement'])
       })
       .prefix('clients')
@@ -51,6 +54,22 @@ router
         router.get('statement', [AccountsController, 'statement'])
       })
       .prefix('accounts')
+      .use(middleware.auth())
+
+    router
+      .group(() => {
+        router.post('pix', [TransactionsController, 'pix'])
+      })
+      .prefix('transactions')
+      .use(middleware.auth())
+
+    router
+      .group(() => {
+        router.get('/', [InvestmentsController, 'index'])
+        router.post('/', [InvestmentsController, 'store'])
+        router.delete(':id', [InvestmentsController, 'destroy'])
+      })
+      .prefix('investments')
       .use(middleware.auth())
   })
   .prefix('/api/v1')
