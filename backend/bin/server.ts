@@ -1,11 +1,11 @@
 /*
 |--------------------------------------------------------------------------
-| HTTP server entrypoint
+| Ponto de entrada do servidor HTTP
 |--------------------------------------------------------------------------
 |
-| The "server.ts" file is the entrypoint for starting the AdonisJS HTTP
-| server. Either you can run this file directly or use the "serve"
-| command to run this file and monitor file changes
+| O arquivo "server.ts" e o ponto de entrada para iniciar o servidor HTTP
+| do AdonisJS. Voce pode executar este arquivo diretamente ou usar o
+| comando "serve" para executa-lo e monitorar alteracoes nos arquivos.
 |
 */
 
@@ -13,14 +13,14 @@ await import('reflect-metadata')
 const { Ignitor, prettyPrintError } = await import('@adonisjs/core')
 
 /**
- * URL to the application root. AdonisJS need it to resolve
- * paths to file and directories for scaffolding commands
+ * URL da raiz da aplicacao. O AdonisJS precisa dela para resolver
+ * caminhos de arquivos e diretorios em comandos de scaffolding.
  */
 const APP_ROOT = new URL('../', import.meta.url)
 
 /**
- * The importer is used to import files in context of the
- * application.
+ * O importador e usado para importar arquivos no contexto
+ * da aplicacao.
  */
 const IMPORTER = (filePath: string) => {
   if (filePath.startsWith('./') || filePath.startsWith('../')) {

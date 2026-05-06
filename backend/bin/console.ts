@@ -1,13 +1,13 @@
 /*
 |--------------------------------------------------------------------------
-| Ace entry point
+| Ponto de entrada do Ace
 |--------------------------------------------------------------------------
 |
-| The "console.ts" file is the entrypoint for booting the AdonisJS
-| command-line framework and executing commands.
+| O arquivo "console.ts" e o ponto de entrada para inicializar o
+| framework de linha de comando do AdonisJS e executar comandos.
 |
-| Commands do not boot the application, unless the currently running command
-| has "options.startApp" flag set to true.
+| Os comandos nao inicializam a aplicacao, a menos que o comando atual
+| tenha a flag "options.startApp" definida como true.
 |
 */
 
@@ -15,14 +15,14 @@ await import('reflect-metadata')
 const { Ignitor, prettyPrintError } = await import('@adonisjs/core')
 
 /**
- * URL to the application root. AdonisJS need it to resolve
- * paths to file and directories for scaffolding commands
+ * URL da raiz da aplicacao. O AdonisJS precisa dela para resolver
+ * caminhos de arquivos e diretorios em comandos de scaffolding.
  */
 const APP_ROOT = new URL('../', import.meta.url)
 
 /**
- * The importer is used to import files in context of the
- * application.
+ * O importador e usado para importar arquivos no contexto
+ * da aplicacao.
  */
 const IMPORTER = (filePath: string) => {
   if (filePath.startsWith('./') || filePath.startsWith('../')) {

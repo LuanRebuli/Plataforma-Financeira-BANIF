@@ -1,12 +1,12 @@
 /*
 |--------------------------------------------------------------------------
-| Test runner entrypoint
+| Ponto de entrada do executor de testes
 |--------------------------------------------------------------------------
 |
-| The "test.ts" file is the entrypoint for running tests using Japa.
+| O arquivo "test.ts" e o ponto de entrada para executar testes usando Japa.
 |
-| Either you can run this file directly or use the "test"
-| command to run this file and monitor file changes.
+| Voce pode executar este arquivo diretamente ou usar o comando
+| "test" para executa-lo e monitorar alteracoes nos arquivos.
 |
 */
 
@@ -17,14 +17,14 @@ import { Ignitor, prettyPrintError } from '@adonisjs/core'
 import { configure, processCLIArgs, run } from '@japa/runner'
 
 /**
- * URL to the application root. AdonisJS need it to resolve
- * paths to file and directories for scaffolding commands
+ * URL da raiz da aplicacao. O AdonisJS precisa dela para resolver
+ * caminhos de arquivos e diretorios em comandos de scaffolding.
  */
 const APP_ROOT = new URL('../', import.meta.url)
 
 /**
- * The importer is used to import files in context of the
- * application.
+ * O importador e usado para importar arquivos no contexto
+ * da aplicacao.
  */
 const IMPORTER = (filePath: string) => {
   if (filePath.startsWith('./') || filePath.startsWith('../')) {

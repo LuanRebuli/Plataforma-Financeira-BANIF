@@ -2,38 +2,38 @@ import { defineConfig } from '@adonisjs/core/bodyparser'
 
 const bodyParserConfig = defineConfig({
   /**
-   * Parse request bodies for these HTTP methods.
-   * Keep this aligned with methods that receive payloads in your routes.
+   * Faz o parse do corpo da requisicao para estes metodos HTTP.
+   * Mantenha isso alinhado com os metodos que recebem payload nas suas rotas.
    */
   allowedMethods: ['POST', 'PUT', 'PATCH', 'DELETE'],
 
   /**
-   * Config for the "application/x-www-form-urlencoded"
-   * content-type parser.
+   * Configuracao do parser para o content-type
+   * "application/x-www-form-urlencoded".
    */
   form: {
     /**
-     * Normalize empty string values to null.
+     * Normaliza valores de string vazia para null.
      */
     convertEmptyStringsToNull: true,
 
     /**
-     * Content types handled by the form parser.
+     * Tipos de conteudo tratados pelo parser de formulario.
      */
     types: ['application/x-www-form-urlencoded'],
   },
 
   /**
-   * Config for the JSON parser.
+   * Configuracao do parser JSON.
    */
   json: {
     /**
-     * Normalize empty string values to null.
+     * Normaliza valores de string vazia para null.
      */
     convertEmptyStringsToNull: true,
 
     /**
-     * Content types handled by the JSON parser.
+     * Tipos de conteudo tratados pelo parser JSON.
      */
     types: [
       'application/json',
@@ -44,32 +44,32 @@ const bodyParserConfig = defineConfig({
   },
 
   /**
-   * Config for the "multipart/form-data" content-type parser.
-   * File uploads are handled by the multipart parser.
+   * Configuracao do parser para o content-type "multipart/form-data".
+   * Uploads de arquivos sao tratados pelo parser multipart.
    */
   multipart: {
     /**
-     * Automatically process uploaded files into the system tmp directory.
+     * Processa automaticamente os arquivos enviados no diretorio temporario do sistema.
      */
     autoProcess: true,
 
     /**
-     * Normalize empty string values to null.
+     * Normaliza valores de string vazia para null.
      */
     convertEmptyStringsToNull: true,
 
     /**
-     * Routes where multipart processing is handled manually.
+     * Rotas em que o processamento multipart e feito manualmente.
      */
     processManually: [],
 
     /**
-     * Maximum accepted payload size for multipart requests.
+     * Tamanho maximo de payload aceito para requisicoes multipart.
      */
     limit: '20mb',
 
     /**
-     * Content types handled by the multipart parser.
+     * Tipos de conteudo tratados pelo parser multipart.
      */
     types: ['multipart/form-data'],
   },

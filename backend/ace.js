@@ -1,27 +1,27 @@
 /*
 |--------------------------------------------------------------------------
-| JavaScript entrypoint for running ace commands
+| Ponto de entrada em JavaScript para executar comandos do ace
 |--------------------------------------------------------------------------
 |
-| DO NOT MODIFY THIS FILE AS IT WILL BE OVERRIDDEN DURING THE BUILD
-| PROCESS.
+| NAO MODIFIQUE ESTE ARQUIVO, POIS ELE SERA SOBRESCRITO DURANTE O
+| PROCESSO DE BUILD.
 |
-| See docs.adonisjs.com/guides/typescript-build-process#creating-production-build
+| Veja docs.adonisjs.com/guides/typescript-build-process#creating-production-build
 |
-| Since, we cannot run TypeScript source code using "node" binary, we need
-| a JavaScript entrypoint to run ace commands.
+| Como nao podemos executar codigo-fonte TypeScript usando o binario "node",
+| precisamos de um ponto de entrada em JavaScript para rodar comandos do ace.
 |
-| This file registers the "ts-node/esm" hook with the Node.js module system
-| and then imports the "bin/console.ts" file.
+| Este arquivo registra o hook "ts-node/esm" no sistema de modulos do Node.js
+| e depois importa o arquivo "bin/console.ts".
 |
 */
 
 /**
- * Register hook to process TypeScript files using @poppinss/ts-exec
+ * Registra o hook para processar arquivos TypeScript usando @poppinss/ts-exec
  */
 import '@poppinss/ts-exec'
 
 /**
- * Import ace console entrypoint
+ * Importa o ponto de entrada do console do ace
  */
 await import('./bin/console.js')

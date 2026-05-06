@@ -3,8 +3,8 @@ import type { NextFn } from '@adonisjs/core/types/http'
 import type { Authenticators } from '@adonisjs/auth/types'
 
 /**
- * Auth middleware is used authenticate HTTP requests and deny
- * access to unauthenticated users.
+ * O middleware de autenticacao e usado para autenticar requisicoes HTTP
+ * e negar acesso a usuarios nao autenticados.
  */
 export default class AuthMiddleware {
   async handle(

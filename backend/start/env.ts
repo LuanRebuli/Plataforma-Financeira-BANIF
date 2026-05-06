@@ -1,11 +1,11 @@
 /*
 |--------------------------------------------------------------------------
-| Environment variables service
+| Servico de variaveis de ambiente
 |--------------------------------------------------------------------------
 |
-| The `Env.create` method creates an instance of the Env service. The
-| service validates the environment variables and also cast values
-| to JavaScript data types.
+| O metodo `Env.create` cria uma instancia do servico Env. O servico
+| valida as variaveis de ambiente e tambem converte os valores
+| para tipos de dados do JavaScript.
 |
 */
 
@@ -18,10 +18,10 @@ export default await Env.create(new URL('../', import.meta.url), {
   HOST: Env.schema.string({ format: 'host' }),
   LOG_LEVEL: Env.schema.string(),
 
-  // App
+  // Aplicacao
   APP_KEY: Env.schema.secret(),
   APP_URL: Env.schema.string({ format: 'url', tld: false }),
 
-  // Session
+  // Sessao
   SESSION_DRIVER: Env.schema.enum(['cookie', 'memory', 'database'] as const),
 })

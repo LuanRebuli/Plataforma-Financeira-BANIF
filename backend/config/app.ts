@@ -3,90 +3,90 @@ import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/core/http'
 
 /**
- * The app key is used for encrypting cookies, generating signed URLs,
- * and by the "encryption" module.
+ * A chave da aplicacao e usada para criptografar cookies, gerar URLs assinadas
+ * e pelo modulo "encryption".
  *
- * The encryption module will fail to decrypt data if the key is lost or
- * changed. Therefore it is recommended to keep the app key secure.
+ * O modulo de criptografia falhara ao descriptografar dados se a chave for perdida
+ * ou alterada. Por isso, e recomendado manter a chave da aplicacao segura.
  */
 export const appKey = env.get('APP_KEY')
 
 /**
- * The app URL can be used in various places where you want to create absolute
- * URLs to your application. For example, when sending emails, images should
- * use absolute URLs.
+ * A URL da aplicacao pode ser usada em varios lugares onde voce precisa criar
+ * URLs absolutas para sua aplicacao. Por exemplo, ao enviar emails, as imagens
+ * devem usar URLs absolutas.
  */
 export const appUrl = env.get('APP_URL')
 
 /**
- * The configuration settings used by the HTTP server
+ * Configuracoes usadas pelo servidor HTTP
  */
 export const http = defineConfig({
   /**
-   * Generate a unique request id for each incoming request.
-   * Useful to correlate logs and debug a request flow.
+   * Gera um identificador unico para cada requisicao recebida.
+   * Isso ajuda a correlacionar logs e depurar o fluxo de uma requisicao.
    */
   generateRequestId: true,
 
   /**
-   * Allow HTTP method spoofing via the "_method" form/query parameter.
-   * This lets HTML forms target PUT/PATCH/DELETE routes while still
-   * submitting with POST.
+   * Permite simular metodos HTTP pelo parametro "_method" no formulario ou query.
+   * Isso permite que formularios HTML chamem rotas PUT/PATCH/DELETE mesmo
+   * enviando a requisicao com POST.
    */
   allowMethodSpoofing: false,
 
   /**
-   * Enabling async local storage will let you access HTTP context
-   * from anywhere inside your application.
+   * Ativar o armazenamento local assincrono permite acessar o contexto HTTP
+   * de qualquer lugar da aplicacao.
    */
   useAsyncLocalStorage: false,
 
   /**
-   * Redirect configuration controls the behavior of
-   * response.redirect().back() and query string forwarding.
+   * A configuracao de redirecionamento controla o comportamento de
+   * response.redirect().back() e o encaminhamento da query string.
    */
   redirect: {
     /**
-     * When enabled, all redirects automatically carry over the current
-     * request's query string parameters to the redirect destination.
-     * Use withQs(false) to opt out for a specific redirect.
+     * Quando ativado, todos os redirecionamentos carregam automaticamente
+     * os parametros de query string da requisicao atual para o destino.
+     * Use withQs(false) para desativar isso em um redirecionamento especifico.
      */
     forwardQueryString: true,
   },
 
   /**
-   * Manage cookies configuration. The settings for the session id cookie are
-   * defined inside the "config/session.ts" file.
+   * Gerencia a configuracao de cookies. As configuracoes do cookie de id de sessao
+   * sao definidas no arquivo "config/session.ts".
    */
   cookie: {
     /**
-     * Restrict the cookie to a specific domain.
-     * Keep empty to use the current host.
+     * Restringe o cookie a um dominio especifico.
+     * Deixe vazio para usar o host atual.
      */
     domain: '',
 
     /**
-     * Restrict the cookie to a URL path. '/' means all routes.
+     * Restringe o cookie a um caminho de URL. '/' significa todas as rotas.
      */
     path: '/',
 
     /**
-     * Default lifetime for cookies managed by the HTTP layer.
+     * Tempo de vida padrao para cookies gerenciados pela camada HTTP.
      */
     maxAge: '2h',
 
     /**
-     * Prevent JavaScript access to the cookie in the browser.
+     * Impede o acesso do JavaScript ao cookie no navegador.
      */
     httpOnly: true,
 
     /**
-     * Send cookies only over HTTPS in production.
+     * Envia cookies apenas por HTTPS em producao.
      */
     secure: app.inProduction,
 
     /**
-     * Cross-site policy for cookie sending.
+     * Politica cross-site para envio de cookies.
      */
     sameSite: 'lax',
   },

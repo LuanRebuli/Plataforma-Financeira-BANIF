@@ -2,47 +2,48 @@ import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/cors'
 
 /**
- * Configuration options to tweak the CORS policy. The following
- * options are documented on the official documentation website.
+ * Opcoes de configuracao para ajustar a politica de CORS. As opcoes abaixo
+ * estao documentadas no site oficial da documentacao.
  *
  * https://docs.adonisjs.com/guides/security/cors
  */
 const corsConfig = defineConfig({
   /**
-   * Enable or disable CORS handling globally.
+   * Ativa ou desativa o tratamento de CORS globalmente.
    */
   enabled: true,
 
   /**
-   * In development, allow every origin to simplify local front/backend setup.
-   * In production, keep an explicit allowlist (empty by default, so no
-   * cross-origin browser access is allowed until configured).
+   * Em desenvolvimento, permite qualquer origem para simplificar a integracao
+   * local entre front e backend.
+   * Em producao, mantenha uma allowlist explicita (vazia por padrao, entao
+   * nenhum acesso cross-origin pelo navegador e permitido ate ser configurado).
    */
   origin: app.inDev ? true : [],
 
   /**
-   * HTTP methods accepted for cross-origin requests.
+   * Metodos HTTP aceitos para requisicoes cross-origin.
    */
   methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
 
   /**
-   * Reflect request headers by default. Use a string array to restrict
-   * allowed headers.
+   * Reflete os headers da requisicao por padrao. Use um array de strings
+   * para restringir os headers permitidos.
    */
   headers: true,
 
   /**
-   * Response headers exposed to the browser.
+   * Headers da resposta expostos ao navegador.
    */
   exposeHeaders: [],
 
   /**
-   * Allow cookies/authorization headers on cross-origin requests.
+   * Permite cookies e headers de autorizacao em requisicoes cross-origin.
    */
   credentials: true,
 
   /**
-   * Cache CORS preflight response for N seconds.
+   * Mantem em cache a resposta de preflight do CORS por N segundos.
    */
   maxAge: 90,
 })

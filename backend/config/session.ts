@@ -4,72 +4,72 @@ import { defineConfig, stores } from '@adonisjs/session'
 
 const sessionConfig = defineConfig({
   /**
-   * Enable or disable session support globally.
+   * Ativa ou desativa o suporte a sessao globalmente.
    */
   enabled: true,
 
   /**
-   * Cookie name storing the session identifier.
+   * Nome do cookie que armazena o identificador da sessao.
    */
   cookieName: 'adonis-session',
 
   /**
-   * When set to true, the session id cookie will be deleted
-   * once the user closes the browser.
+   * Quando definido como true, o cookie de id da sessao sera removido
+   * assim que o usuario fechar o navegador.
    */
   clearWithBrowser: false,
 
   /**
-   * Define how long to keep the session data alive without
-   * any activity.
+   * Define por quanto tempo os dados da sessao devem permanecer ativos
+   * sem nenhuma atividade.
    */
   age: '2h',
 
   /**
-   * Configuration for session cookie and the
-   * cookie store.
+   * Configuracao do cookie de sessao e do
+   * armazenamento de cookies.
    */
   cookie: {
     /**
-     * Restrict the cookie to a URL path. '/' means all routes.
+     * Restringe o cookie a um caminho de URL. '/' significa todas as rotas.
      */
     path: '/',
 
     /**
-     * Prevent JavaScript access to the cookie in the browser.
+     * Impede o acesso do JavaScript ao cookie no navegador.
      */
     httpOnly: true,
 
     /**
-     * Send cookies only over HTTPS in production.
+     * Envia cookies apenas por HTTPS em producao.
      */
     secure: app.inProduction,
 
     /**
-     * Cross-site policy for cookie sending.
+     * Politica cross-site para envio de cookies.
      */
     sameSite: 'lax',
   },
 
   /**
-   * The store to use. Make sure to validate the environment
-   * variable in order to infer the store name without any
-   * errors.
+   * Armazenamento a ser usado. Garanta que a variavel de ambiente
+   * seja validada para inferir o nome do armazenamento sem
+   * erros.
    */
   store: env.get('SESSION_DRIVER'),
 
   /**
-   * List of configured stores. Refer documentation to see
-   * list of available stores and their config.
+   * Lista de armazenamentos configurados. Consulte a documentacao
+   * para ver a lista de armazenamentos disponiveis e suas configuracoes.
    */
   stores: {
     /**
-     * Store session data inside encrypted cookies.
+     * Armazena os dados da sessao dentro de cookies criptografados.
      */
     cookie: stores.cookie(),
 
     /**
-     * Store session data inside the configured database.
+     * Armazena os dados da sessao dentro do banco de dados configurado.
      */
     database: stores.database(),
   },

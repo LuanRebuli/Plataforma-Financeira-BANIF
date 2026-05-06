@@ -3,25 +3,25 @@ import { BaseSerializer } from '@adonisjs/core/transformers'
 import { type SimplePaginatorMetaKeys } from '@adonisjs/lucid/types/querybuilder'
 
 /**
- * Custom serializer for API responses that ensures consistent JSON structure
- * across all API endpoints. Wraps response data in a 'data' property and handles
- * pagination metadata for Lucid ORM query results.
+ * Serializador customizado para respostas da API que garante uma estrutura
+ * JSON consistente em todos os endpoints. Ele encapsula os dados da resposta
+ * na propriedade 'data' e trata os metadados de paginacao dos resultados do Lucid ORM.
  */
 class ApiSerializer extends BaseSerializer<{
   Wrap: 'data'
   PaginationMetaData: SimplePaginatorMetaKeys
 }> {
   /**
-   * Wraps all serialized data under this key in the response object.
-   * Example: { data: [...] } instead of returning raw arrays/objects
+   * Encapsula todos os dados serializados sob esta chave no objeto de resposta.
+   * Exemplo: { data: [...] } em vez de retornar arrays/objetos brutos.
    */
   wrap: 'data' = 'data'
 
   /**
-   * Validates and defines pagination metadata structure for paginated responses.
-   * Ensures that pagination info from Lucid queries is properly formatted.
+   * Valida e define a estrutura de metadados de paginacao para respostas paginadas.
+   * Isso garante que as informacoes de paginacao vindas das consultas do Lucid sejam formatadas corretamente.
    *
-   * @throws Error if metadata doesn't match Lucid's pagination structure
+   * @throws Error se os metadados nao corresponderem a estrutura de paginacao do Lucid
    */
   definePaginationMetaData(metaData: unknown): SimplePaginatorMetaKeys {
     if (!this.isLucidPaginatorMetaData(metaData)) {
@@ -34,7 +34,7 @@ class ApiSerializer extends BaseSerializer<{
 }
 
 /**
- * Single instance of ApiSerializer used across the application
+ * Instancia unica de ApiSerializer usada em toda a aplicacao
  */
 const serializer = new ApiSerializer()
 const serialize = Object.assign(
@@ -52,15 +52,15 @@ const serialize = Object.assign(
 ) as ApiSerializer['serialize'] & { withoutWrapping: ApiSerializer['serializeWithoutWrapping'] }
 
 /**
- * Adds the serialize method to all HttpContext instances.
- * Usage in controllers: return ctx.serialize(data)
- * This ensures all API responses follow the same structure with data wrapping.
+ * Adiciona o metodo serialize a todas as instancias de HttpContext.
+ * Uso nos controllers: return ctx.serialize(data)
+ * Isso garante que todas as respostas da API sigam a mesma estrutura com encapsulamento em data.
  */
 HttpContext.instanceProperty('serialize', serialize)
 
 /**
- * Module augmentation to add the serialize method to HttpContext.
- * This allows controllers to use ctx.serialize() for consistent API responses.
+ * Extensao de modulo para adicionar o metodo serialize ao HttpContext.
+ * Isso permite que controllers usem ctx.serialize() para respostas consistentes da API.
  */
 declare module '@adonisjs/core/http' {
   export interface HttpContext {

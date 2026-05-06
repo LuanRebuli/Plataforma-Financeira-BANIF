@@ -4,34 +4,34 @@ import { defineConfig, syncDestination, targets } from '@adonisjs/core/logger'
 
 const loggerConfig = defineConfig({
   /**
-   * Default logger name used by ctx.logger and app logger calls.
+   * Nome padrao do logger usado por ctx.logger e nas chamadas do logger da aplicacao.
    */
   default: 'app',
 
   loggers: {
     app: {
       /**
-       * Toggle this logger on/off.
+       * Ativa ou desativa este logger.
        */
       enabled: true,
 
       /**
-       * Logger name shown in log records.
+       * Nome do logger exibido nos registros de log.
        */
       name: env.get('APP_NAME'),
 
       /**
-       * Minimum level to output (trace, debug, info, warn, error, fatal).
+       * Nivel minimo a ser exibido (trace, debug, info, warn, error, fatal).
        */
       level: env.get('LOG_LEVEL'),
 
       /**
-       * Use sync destination in non-production for immediate flush.
+       * Usa destino sincrono fora de producao para gravacao imediata.
        */
       destination: !app.inProduction ? await syncDestination() : undefined,
 
       /**
-       * Configure where logs are written.
+       * Configura onde os logs sao gravados.
        */
       transport: {
         targets: [targets.file({ destination: 1 })],
@@ -43,8 +43,8 @@ const loggerConfig = defineConfig({
 export default loggerConfig
 
 /**
- * Inferring types for the list of loggers you have configured
- * in your application.
+ * Inferindo tipos para a lista de loggers configurados
+ * na sua aplicacao.
  */
 declare module '@adonisjs/core/types' {
   export interface LoggersList extends InferLoggers<typeof loggerConfig> {}

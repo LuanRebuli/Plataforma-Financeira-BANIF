@@ -3,24 +3,24 @@ import { type HttpContext, ExceptionHandler } from '@adonisjs/core/http'
 
 export default class HttpExceptionHandler extends ExceptionHandler {
   /**
-   * In debug mode, the exception handler will display verbose errors
-   * with pretty printed stack traces.
+   * No modo de depuracao, o tratador de excecoes exibira erros detalhados
+   * com stack traces formatados de forma legivel.
    */
   protected debug = !app.inProduction
 
   /**
-   * The method is used for handling errors and returning
-   * response to the client
+   * Este metodo e usado para tratar erros e retornar
+   * uma resposta para o cliente.
    */
   async handle(error: unknown, ctx: HttpContext) {
     return super.handle(error, ctx)
   }
 
   /**
-   * The method is used to report error to the logging service or
-   * the a third party error monitoring service.
+   * Este metodo e usado para reportar erros ao servico de logs ou
+   * a um servico externo de monitoramento de erros.
    *
-   * @note You should not attempt to send a response from this method.
+   * @note Voce nao deve tentar enviar uma resposta a partir deste metodo.
    */
   async report(error: unknown, ctx: HttpContext) {
     return super.report(error, ctx)

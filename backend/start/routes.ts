@@ -1,9 +1,9 @@
 /*
 |--------------------------------------------------------------------------
-| Routes file
+| Arquivo de rotas
 |--------------------------------------------------------------------------
 |
-| The routes file is used for defining the HTTP routes.
+| O arquivo de rotas e usado para definir as rotas HTTP.
 |
 */
 

@@ -1,13 +1,13 @@
 /*
 |--------------------------------------------------------------------------
-| Validator file
+| Arquivo de validacao
 |--------------------------------------------------------------------------
 |
-| The validator file is used for configuring global transforms for VineJS.
-| The transform below converts all VineJS date outputs from JavaScript
-| Date objects to Luxon DateTime instances, so that validated dates are
-| ready to use with Lucid models and other parts of the app that expect
-| Luxon DateTime.
+| O arquivo de validacao e usado para configurar transformacoes globais
+| do VineJS. A transformacao abaixo converte todas as saidas de data do
+| VineJS de objetos Date do JavaScript para instancias Luxon DateTime,
+| para que as datas validadas estejam prontas para uso com modelos Lucid
+| e outras partes da aplicacao que esperam Luxon DateTime.
 |
 */
 

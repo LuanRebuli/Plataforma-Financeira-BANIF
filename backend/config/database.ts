@@ -3,13 +3,13 @@ import { defineConfig } from '@adonisjs/lucid'
 
 const dbConfig = defineConfig({
   /**
-   * Default connection used for all queries.
+   * Conexao padrao usada por todas as consultas.
    */
   connection: 'sqlite',
 
   connections: {
     /**
-     * SQLite connection (default).
+     * Conexao SQLite (padrao).
      */
     sqlite: {
       client: 'better-sqlite3',
@@ -19,38 +19,38 @@ const dbConfig = defineConfig({
       },
 
       /**
-       * Required by Knex for SQLite defaults.
+       * Exigido pelo Knex para os padroes do SQLite.
        */
       useNullAsDefault: true,
 
       migrations: {
         /**
-         * Sort migration files naturally by filename.
+         * Ordena os arquivos de migration naturalmente pelo nome.
          */
         naturalSort: true,
 
         /**
-         * Paths containing migration files.
+         * Caminhos que contem os arquivos de migration.
          */
         paths: ['database/migrations'],
       },
 
       schemaGeneration: {
         /**
-         * Enable schema generation from Lucid models.
+         * Ativa a geracao de schema a partir dos modelos Lucid.
          */
         enabled: true,
 
         /**
-         * Custom schema rules file paths.
+         * Caminhos personalizados para arquivos de regras de schema.
          */
         rulesPaths: ['./database/schema_rules.js'],
       },
     },
 
     /**
-     * PostgreSQL connection.
-     * Install package to switch: npm install pg
+     * Conexao PostgreSQL.
+     * Instale o pacote para trocar: npm install pg
      */
     // pg: {
     //   client: 'pg',
@@ -69,8 +69,8 @@ const dbConfig = defineConfig({
     // },
 
     /**
-     * MySQL / MariaDB connection.
-     * Install package to switch: npm install mysql2
+     * Conexao MySQL / MariaDB.
+     * Instale o pacote para trocar: npm install mysql2
      */
     // mysql: {
     //   client: 'mysql2',
@@ -89,8 +89,8 @@ const dbConfig = defineConfig({
     // },
 
     /**
-     * Microsoft SQL Server connection.
-     * Install package to switch: npm install tedious
+     * Conexao Microsoft SQL Server.
+     * Instale o pacote para trocar: npm install tedious
      */
     // mssql: {
     //   client: 'mssql',
@@ -109,8 +109,8 @@ const dbConfig = defineConfig({
     // },
 
     /**
-     * libSQL (Turso) connection.
-     * Install package to switch: npm install @libsql/client
+     * Conexao libSQL (Turso).
+     * Instale o pacote para trocar: npm install @libsql/client
      */
     // libsql: {
     //   client: 'libsql',

@@ -5,13 +5,13 @@ import type { InferAuthenticators, InferAuthEvents, Authenticators } from '@adon
 
 const authConfig = defineConfig({
   /**
-   * Default guard used when no guard is explicitly specified.
+   * Guard padrao usado quando nenhum guard e especificado explicitamente.
    */
   default: 'api',
 
   guards: {
     /**
-     * Token-based guard for stateless API authentication.
+     * Guard baseado em token para autenticacao stateless da API.
      */
     api: tokensGuard({
       provider: tokensUserProvider({
@@ -21,11 +21,11 @@ const authConfig = defineConfig({
     }),
 
     /**
-     * Session-based guard for browser authentication.
+     * Guard baseado em sessao para autenticacao no navegador.
      */
     web: sessionGuard({
       /**
-       * Enable persistent login using remember-me tokens.
+       * Ativa login persistente usando tokens de "lembrar de mim".
        */
       useRememberMeTokens: false,
 
@@ -39,8 +39,8 @@ const authConfig = defineConfig({
 export default authConfig
 
 /**
- * Inferring types from the configured auth
- * guards.
+ * Inferindo tipos a partir dos
+ * guards de autenticacao configurados.
  */
 declare module '@adonisjs/auth/types' {
   export interface Authenticators extends InferAuthenticators<typeof authConfig> {}

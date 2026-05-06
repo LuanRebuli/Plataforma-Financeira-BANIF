@@ -2,91 +2,91 @@ import { defineConfig } from '@adonisjs/shield'
 
 const shieldConfig = defineConfig({
   /**
-   * Configure CSP policies for your app. Refer documentation
-   * to learn more.
+   * Configura as politicas de CSP da sua aplicacao. Consulte a documentacao
+   * para saber mais.
    */
   csp: {
     /**
-     * Enable the Content-Security-Policy header.
+     * Ativa o header Content-Security-Policy.
      */
     enabled: false,
 
     /**
-     * Per-resource CSP directives.
+     * Diretivas de CSP por recurso.
      */
     directives: {},
 
     /**
-     * Report violations without blocking resources.
+     * Reporta violacoes sem bloquear recursos.
      */
     reportOnly: false,
   },
 
   /**
-   * Configure CSRF protection options. Refer documentation
-   * to learn more.
+   * Configura as opcoes de protecao contra CSRF. Consulte a documentacao
+   * para saber mais.
    */
   csrf: {
     /**
-     * Enable CSRF token verification for state-changing requests.
+     * Ativa a verificacao do token CSRF para requisicoes que alteram estado.
      */
     enabled: false,
 
     /**
-     * Route patterns to exclude from CSRF checks.
-     * Useful for external webhooks or API endpoints.
+     * Padroes de rota a serem excluidos das verificacoes de CSRF.
+     * Isso e util para webhooks externos ou endpoints de API.
      */
     exceptRoutes: [],
 
     /**
-     * Expose an encrypted XSRF-TOKEN cookie for frontend HTTP clients.
+     * Expoe um cookie XSRF-TOKEN criptografado para clientes HTTP do frontend.
      */
     enableXsrfCookie: true,
 
     /**
-     * HTTP methods protected by CSRF validation.
+     * Metodos HTTP protegidos pela validacao de CSRF.
      */
     methods: ['POST', 'PUT', 'PATCH', 'DELETE'],
   },
 
   /**
-   * Control how your website should be embedded inside
+   * Controla como seu site pode ser incorporado dentro de
    * iframes.
    */
   xFrame: {
     /**
-     * Enable the X-Frame-Options header.
+     * Ativa o header X-Frame-Options.
      */
     enabled: true,
 
     /**
-     * Block all framing attempts. Default value is DENY.
+     * Bloqueia todas as tentativas de enquadramento. O valor padrao e DENY.
      */
     action: 'DENY',
   },
 
   /**
-   * Force browser to always use HTTPS.
+   * Obriga o navegador a sempre usar HTTPS.
    */
   hsts: {
     /**
-     * Enable the Strict-Transport-Security header.
+     * Ativa o header Strict-Transport-Security.
      */
     enabled: true,
 
     /**
-     * HSTS policy duration remembered by browsers.
+     * Duracao da politica HSTS lembrada pelos navegadores.
      */
     maxAge: '180 days',
   },
 
   /**
-   * Disable browsers from sniffing content types and rely only
-   * on the response content-type header.
+   * Impede que navegadores tentem adivinhar tipos de conteudo e faz com que
+   * dependam apenas do header content-type da resposta.
    */
   contentTypeSniffing: {
     /**
-     * Enable X-Content-Type-Options: nosniff.
+     * Ativa X-Content-Type-Options: nosniff.
      */
     enabled: true,
   },

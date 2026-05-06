@@ -10,19 +10,19 @@ import { sessionApiClient } from '@adonisjs/session/plugins/api_client'
 import type { Registry } from '../.adonisjs/client/registry/schema.d.ts'
 
 /**
- * This file is imported by the "bin/test.ts" entrypoint file
+ * Este arquivo e importado pelo arquivo de entrada "bin/test.ts"
  */
 declare module '@japa/api-client/types' {
   interface RoutesRegistry extends Registry {}
 }
 
 /**
- * This file is imported by the "bin/test.ts" entrypoint file
+ * Este arquivo e importado pelo arquivo de entrada "bin/test.ts"
  */
 
 /**
- * Configure Japa plugins in the plugins array.
- * Learn more - https://japa.dev/docs/runner-config#plugins-optional
+ * Configura os plugins do Japa no array de plugins.
+ * Saiba mais em: https://japa.dev/docs/runner-config#plugins-optional
  */
 export const plugins: Config['plugins'] = [
   assert(),
@@ -34,11 +34,11 @@ export const plugins: Config['plugins'] = [
 ]
 
 /**
- * Configure lifecycle function to run before and after all the
- * tests.
+ * Configura funcoes de ciclo de vida para executar antes e depois
+ * de todos os testes.
  *
- * The setup functions are executed before all the tests
- * The teardown functions are executed after all the tests
+ * As funcoes de setup sao executadas antes de todos os testes
+ * As funcoes de teardown sao executadas depois de todos os testes
  */
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
   setup: [],
@@ -46,8 +46,8 @@ export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
 }
 
 /**
- * Configure suites by tapping into the test suite instance.
- * Learn more - https://japa.dev/docs/test-suites#lifecycle-hooks
+ * Configura as suites acessando a instancia da suite de testes.
+ * Saiba mais em: https://japa.dev/docs/test-suites#lifecycle-hooks
  */
 export const configureSuite: Config['configureSuite'] = (suite) => {
   if (['browser', 'functional', 'e2e'].includes(suite.name)) {
