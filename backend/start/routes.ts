@@ -11,6 +11,9 @@ import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 
+const ClientsController = () => import('#controllers/clients_controller')
+const AccountsController = () => import('#controllers/accounts_controller')
+
 router.get('/', () => {
   return { hello: 'world' }
 })
@@ -32,6 +35,22 @@ router
       })
       .prefix('account')
       .as('profile')
+      .use(middleware.auth())
+
+    router
+      .group(() => {
+        router.get('/', [ClientsController, 'index'])
+        router.get(':id/statement', [ClientsController, 'statement'])
+      })
+      .prefix('clients')
+      .use([middleware.auth(), middleware.role({ roles: ['gerente'] })])
+
+    router
+      .group(() => {
+        router.get('balance', [AccountsController, 'balance'])
+        router.get('statement', [AccountsController, 'statement'])
+      })
+      .prefix('accounts')
       .use(middleware.auth())
   })
   .prefix('/api/v1')
