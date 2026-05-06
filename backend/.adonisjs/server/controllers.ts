@@ -5,6 +5,10 @@
 
 export const controllers = {
   AccessTokens: () => import('#controllers/access_tokens_controller'),
+  Accounts: () => import('#controllers/accounts_controller'),
+  Clients: () => import('#controllers/clients_controller'),
+  Investments: () => import('#controllers/investments_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  Transactions: () => import('#controllers/transactions_controller'),
 }

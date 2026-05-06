@@ -3,7 +3,6 @@ import User from '#models/user'
 import Address from '#models/address'
 import CheckingAccount from '#models/checking_account'
 import Transaction from '#models/transaction'
-import hash from '@adonisjs/core/services/hash'
 
 export default class extends BaseSeeder {
   async run() {
@@ -13,7 +12,7 @@ export default class extends BaseSeeder {
         nome: 'Admin Gerente',
         email: 'gerente@banif.com',
         cpf: '00000000000',
-        password: await hash.make('password123'),
+        password: 'password123',
         role: 'gerente',
       }
     )
@@ -59,7 +58,7 @@ export default class extends BaseSeeder {
         nome: 'Joao Silva',
         email: 'joao@banif.com',
         cpf: '11111111111',
-        password: await hash.make('password123'),
+        password: 'password123',
         role: 'cliente',
       }
     )
@@ -119,7 +118,7 @@ export default class extends BaseSeeder {
         nome: 'Maria Souza',
         email: 'maria@banif.com',
         cpf: '22222222222',
-        password: await hash.make('password123'),
+        password: 'password123',
         role: 'cliente',
       }
     )
